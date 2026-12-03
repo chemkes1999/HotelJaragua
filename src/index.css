@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #132A43;
+  --color-navy-deep: #0B1B2D;
+  --color-navy-soft: #1D3B5C;
+  --color-teal: #5CACA0;
+  --color-teal-dark: #459186;
+  --color-wood: #CD7548;
+  --color-wood-dark: #B25E34;
+  --color-cream: #F2F0E8;
+  --color-cream-light: #F9F8F4;
+  --color-cream-dark: #E6E2D5;
+
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Architectural lambrín wood slat texture inspired by Catálogo de Mobiliario p.10 */
+.lambrin-accent {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #CD7548 0px,
+    #CD7548 7px,
+    #9C4F28 7px,
+    #9C4F28 10px,
+    #132A43 10px,
+    #132A43 12px
+  );
+}
+
+.lambrin-subtle {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(205, 117, 72, 0.14) 0px,
+    rgba(205, 117, 72, 0.14) 10px,
+    rgba(19, 42, 67, 0.04) 10px,
+    rgba(19, 42, 67, 0.04) 14px
+  );
+}
+
+/* Subtle organic wave motion */
+@keyframes waveDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-14px, 6px, 0);
+  }
+}
+
+.animate-wave-slow {
+  animation: waveDrift 16s ease-in-out infinite;
+}
+
+/* Continuous editorial marquee ribbon */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-wave-slow {
+    animation: none;
+  }
+}
+
+/* Vertical editorial label for collapsed panoramic cards */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Soft radial glow highlight */
+.hero-vignette {
+  background: radial-gradient(
+    ellipse 85% 75% at 25% 45%,
+    rgba(19, 42, 67, 0.25) 0%,
+    rgba(11, 27, 45, 0.78) 100%
+  );
+}
+
+/* Custom sleek scrollbar aligned with brand palette */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #F2F0E8;
+}
+::-webkit-scrollbar-thumb {
+  background: #132A43;
+  border-radius: 9999px;
+  border: 2px solid #F2F0E8;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5CACA0;
+}
