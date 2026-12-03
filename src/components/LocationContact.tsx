@@ -71,15 +71,16 @@ export const LocationContact: React.FC = () => {
             className="lg:col-span-7 flex flex-col gap-6"
           >
             {/* Interactive Map Frame */}
-            <div className="relative flex-1 min-h-[340px] rounded-3xl overflow-hidden border border-[#132A43]/12 shadow-xl bg-[#132A43]">
+            <div className="relative flex-1 min-h-[360px] rounded-3xl overflow-hidden border border-[#132A43]/12 shadow-xl bg-[#132A43]">
               <iframe
-                title="Mapa de ubicación — Hotel Jaragua, Costa de Oro, Veracruz"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=-96.1215%2C19.1465%2C-96.0985%2C19.1635&layer=mapnik&marker=19.1552%2C-96.1098"
+                title="Mapa de ubicación — Hotel Jaragua, Costa de Oro, Boca del Río, Veracruz"
+                src="https://maps.google.com/maps?q=Hotel+Jaragua,+Blvd.+Adolfo+Ruiz+Cortines+2000,+Boca+del+R%C3%ADo,+Veracruz&ll=19.1510979,-96.1054234&z=17&output=embed"
                 loading="lazy"
-                className="w-full h-full min-h-[340px] border-0"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full min-h-[360px] border-0"
               />
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Avenida+Adolfo+Ruiz+Cortines+2000+Fracc+Costa+de+Oro+Veracruz"
+                href="https://www.google.com/maps/search/?api=1&query=Hotel+Jaragua+19.1510979,-96.1054234"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="absolute bottom-4 right-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#132A43] hover:bg-[#CD7548] text-[#F2F0E8] text-xs font-bold tracking-wide shadow-lg transition-colors"
