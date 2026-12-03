@@ -70,7 +70,7 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6 }}
-            className="max-w-2xl"
+            className="max-w-xl"
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="h-[1px] w-10 bg-[#132A43]" />
@@ -91,7 +91,7 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
           </motion.div>
 
           {/* Brochure Services Quick Switcher Pills */}
-          <div className="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-2xl sm:rounded-full bg-[#E6E2D5]/90 border border-[#132A43]/10 self-start lg:self-auto">
+          <div className="inline-flex flex-wrap lg:flex-nowrap items-center gap-1 p-1.5 rounded-2xl lg:rounded-full bg-[#E6E2D5]/90 border border-[#132A43]/10 self-start lg:self-auto shrink-0">
             {BROCHURE_SERVICES.map((service) => {
               const Icon = SERVICE_ICONS[service.id];
               const isActive = service.id === activeId;
@@ -100,7 +100,7 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
                   key={service.id}
                   type="button"
                   onClick={() => setActiveId(service.id)}
-                  className={`relative flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl lg:rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     isActive ? 'text-[#F2F0E8]' : 'text-[#132A43]/75 hover:text-[#132A43]'
                   }`}
                 >
@@ -108,7 +108,7 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
                     <motion.span
                       layoutId="services-tab-pill"
                       transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#132A43]"
+                      className="absolute inset-0 rounded-xl lg:rounded-full bg-[#132A43]"
                     />
                   )}
                   <Icon
@@ -169,7 +169,7 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
                 <div
                   className={`absolute inset-0 transition-opacity duration-500 ${
                     isActive
-                      ? 'bg-gradient-to-t from-[#0B1B2D]/95 via-[#132A43]/45 to-[#0B1B2D]/25'
+                      ? 'bg-gradient-to-t from-[#0B1B2D]/95 via-[#132A43]/65 to-[#0B1B2D]/30'
                       : 'bg-gradient-to-t from-[#0B1B2D]/90 via-[#132A43]/55 to-[#0B1B2D]/45'
                   }`}
                 />
