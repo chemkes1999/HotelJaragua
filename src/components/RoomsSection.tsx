@@ -72,8 +72,8 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
           </motion.div>
 
           {/* Interactive Controls: Category Filter + Live Stay Length Estimator */}
-          <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3 self-start lg:self-auto">
-            <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-[#E6E2D5]/80 border border-[#132A43]/10">
+          <div className="flex w-full flex-col items-start gap-3 self-start sm:w-auto sm:flex-row lg:w-auto lg:flex-col lg:items-end lg:self-auto">
+            <div className="inline-flex max-w-full flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-[#E6E2D5]/80 border border-[#132A43]/10">
               {CATEGORIES.map((category) => {
                 const active = selectedCategory === category;
                 return (
@@ -98,7 +98,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
               })}
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F9F8F4] border border-[#132A43]/10 text-xs">
+            <div className="inline-flex max-w-full flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F9F8F4] border border-[#132A43]/10 text-xs">
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/60 px-1.5">
                 Calcular:
               </span>

@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 lg:hidden bg-[#132A43] pt-24 pb-10 px-6 flex flex-col justify-between overflow-hidden"
+            className="fixed inset-0 z-40 lg:hidden bg-[#132A43] pt-24 pb-10 px-6 flex flex-col justify-between gap-8 overflow-y-auto overscroll-contain"
           >
             <WavePattern variant="negative" className="absolute bottom-0 left-0 w-full h-72 opacity-80" />
 

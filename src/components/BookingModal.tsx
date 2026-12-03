@@ -260,9 +260,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                   {/* Mode Switcher */}
                   <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#E6E2D5]/80">
                     {[
-                      { id: 'stay' as const, label: 'Habitación', icon: BedDouble },
-                      { id: 'restaurant' as const, label: 'Restaurante', icon: UtensilsCrossed },
-                      { id: 'executive' as const, label: 'Sala de Reuniones', icon: Briefcase },
+                      { id: 'stay' as const, label: 'Habitación', shortLabel: 'Habitación', icon: BedDouble },
+                      { id: 'restaurant' as const, label: 'Restaurante', shortLabel: 'Restaurante', icon: UtensilsCrossed },
+                      { id: 'executive' as const, label: 'Sala de Reuniones', shortLabel: 'Reuniones', icon: Briefcase },
                     ].map((tab) => {
                       const Icon = tab.icon;
                       const active = mode === tab.id;
@@ -272,14 +272,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                           type="button"
                           onClick={() => setMode(tab.id)}
                           aria-pressed={active}
-                          className={`py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                          className={`min-w-0 py-2.5 px-1.5 sm:px-2 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                             active
                               ? 'bg-[#132A43] text-[#F2F0E8] shadow-sm'
                               : 'text-[#132A43]/70 hover:text-[#132A43]'
                           }`}
                         >
-                          <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#5CACA0]' : ''}`} />
-                          <span>{tab.label}</span>
+                          <Icon
+                            className={`hidden sm:block w-3.5 h-3.5 shrink-0 ${active ? 'text-[#5CACA0]' : ''}`}
+                          />
+                          <span className="whitespace-nowrap sm:hidden">{tab.shortLabel}</span>
+                          <span className="whitespace-nowrap hidden sm:inline">{tab.label}</span>
                         </button>
                       );
                     })}
