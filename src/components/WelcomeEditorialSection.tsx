@@ -167,12 +167,13 @@ export const WelcomeEditorialSection: React.FC<WelcomeEditorialSectionProps> = (
                   loading="lazy"
                   className="w-full aspect-[4/3] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B2D]/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B2D]/85 via-[#0B1B2D]/20 to-transparent" />
                 <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#5CACA0]">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0B1B2D]/85 backdrop-blur-md border border-[#5CACA0]/45 text-[10px] font-bold uppercase tracking-[0.2em] text-[#F2F0E8] mb-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#5CACA0]" aria-hidden="true" />
                       Blvd. Adolfo Ruiz Cortines 2000
-                    </p>
+                    </span>
                     <p className="text-sm sm:text-base font-semibold text-[#F2F0E8]">
                       Ubicación inmejorable en el corazón de Boca del Río, Veracruz
                     </p>

@@ -120,12 +120,13 @@ export const RestaurantSection: React.FC<RestaurantSectionProps> = ({ onReserveT
                   className="w-full h-full object-cover"
                 />
               </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B2D]/85 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B2D]/92 via-[#0B1B2D]/25 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5">
-                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#5CACA0]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B1B2D]/85 backdrop-blur-md border border-[#5CACA0]/45 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2F0E8]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5CACA0]" aria-hidden="true" />
                   {activePhoto.label}
                 </span>
-                <p className="text-sm text-[#F2F0E8]/90 mt-1">{activePhoto.caption}</p>
+                <p className="text-sm text-[#F2F0E8]/95 mt-2">{activePhoto.caption}</p>
               </div>
             </div>
 

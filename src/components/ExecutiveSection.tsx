@@ -60,9 +60,10 @@ export const ExecutiveSection: React.FC<ExecutiveSectionProps> = ({
               <div className="absolute inset-0 bg-gradient-to-t from-[#132A43]/80 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-[#F2F0E8]">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#5CACA0]">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0B1B2D]/85 backdrop-blur-md border border-[#5CACA0]/45 text-[10px] font-bold uppercase tracking-[0.2em] text-[#F2F0E8] mb-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#5CACA0]" aria-hidden="true" />
                     Carácter Ejecutivo
-                  </p>
+                  </span>
                   <p className="text-lg font-bold">Sala de Reuniones Costa de Oro</p>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-[#F2F0E8]/15 backdrop-blur-md text-xs font-semibold border border-[#F2F0E8]/20">

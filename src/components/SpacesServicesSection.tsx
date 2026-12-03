@@ -227,10 +227,12 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
                       className="space-y-4 max-w-xl"
                     >
                       <div>
-                        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#5CACA0]">
-                          {service.number} · {service.subtitle}
-                        </p>
-                        <h3 className="text-3xl xl:text-4xl font-bold text-[#F2F0E8] mt-1">
+                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1B2D]/85 backdrop-blur-md border border-[#5CACA0]/45 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2F0E8] shadow-sm">
+                          <span className="text-[#5CACA0]">{service.number}</span>
+                          <span className="w-1 h-1 rounded-full bg-[#5CACA0]" aria-hidden="true" />
+                          <span>{service.subtitle}</span>
+                        </span>
+                        <h3 className="text-3xl xl:text-4xl font-bold text-[#F2F0E8] mt-2.5 drop-shadow-[0_2px_10px_rgba(11,27,45,0.6)]">
                           {service.title}
                         </h3>
                       </div>
