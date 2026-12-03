@@ -53,8 +53,8 @@ export const ExecutiveSection: React.FC<ExecutiveSectionProps> = ({
           >
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#132A43]/10">
               <img
-                src="/images/real/sala-juntas-real.jpg"
-                alt="Salón de Juntas real de Hotel Jaragua con ventanales hacia los jardines y alberca"
+                src="/images/boardroom-executive.jpg"
+                alt="Sala de Juntas 2026 de Hotel Jaragua con mesa rectangular de madera, sillas ejecutivas azul marino y muro de lambrín"
                 className="w-full aspect-[4/3] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#132A43]/80 via-transparent to-transparent" />

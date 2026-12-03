@@ -16,8 +16,9 @@ yarn-debug.log*
 pnpm-debug.log*
 *.log
 
-# Unused AI concept images (keep only public/images/real/ in repo)
+# Unused AI concept images (keep public/images/real/ and approved 2026 boardroom render)
 public/images/*.jpg
+!public/images/boardroom-executive.jpg
 
 # Editor & OS
 .vscode/*
