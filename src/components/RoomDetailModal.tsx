@@ -11,6 +11,7 @@ import {
   CalendarCheck,
 } from 'lucide-react';
 import { Room, HOTEL_CONTACT } from '../data/hotelData';
+import { useDialogA11y } from '../hooks/useDialogA11y';
 
 interface RoomDetailModalProps {
   room: Room | null;
@@ -23,6 +24,7 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
   onClose,
   onBookRoom,
 }) => {
+  const dialogRef = useDialogA11y(Boolean(room), onClose);
   const [activeImgIdx, setActiveImgIdx] = useState(0);
 
   useEffect(() => {
@@ -52,11 +54,13 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
 
           {/* Modal Sheet */}
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#F2F0E8] text-[#132A43] shadow-2xl border border-[#F2F0E8]/60"
+            className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#F2F0E8] text-[#132A43] shadow-2xl border border-[#F2F0E8]/60 focus:outline-none"
           >
             {/* Header Image with Interactive Real Photo Switcher */}
             <div className="relative h-64 sm:h-80 overflow-hidden bg-[#132A43]">

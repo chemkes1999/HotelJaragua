@@ -139,7 +139,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickSearch }) => {
                 <span className="font-[var(--font-editorial)] italic font-medium text-[#5CACA0] tracking-normal">
                   Veracruz
                 </span>
-                <span className="block mt-1">comienza aquí.</span>
+                <span className="block mt-1">{' '}comienza aquí.</span>
               </motion.h1>
             </div>
 
@@ -352,11 +352,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickSearch }) => {
             className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end"
           >
             <div className="lg:col-span-3">
-              <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#132A43]/65 mb-1.5">
+              <label
+                htmlFor="hero-checkin"
+                className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#132A43]/65 mb-1.5"
+              >
                 <Calendar className="w-3.5 h-3.5 text-[#5CACA0]" />
                 {mode === 'stay' ? 'Llegada' : 'Fecha'}
               </label>
               <input
+                id="hero-checkin"
                 type="date"
                 value={checkIn}
                 min={getFutureDate(0)}
@@ -368,11 +372,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickSearch }) => {
 
             {mode === 'stay' ? (
               <div className="lg:col-span-3">
-                <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#132A43]/65 mb-1.5">
+                <label
+                  htmlFor="hero-checkout"
+                  className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#132A43]/65 mb-1.5"
+                >
                   <Calendar className="w-3.5 h-3.5 text-[#CD7548]" />
                   Salida
                 </label>
                 <input
+                  id="hero-checkout"
                   type="date"
                   value={checkOut}
                   min={checkIn}
@@ -383,10 +391,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickSearch }) => {
               </div>
             ) : (
               <div className="lg:col-span-3">
-                <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#132A43]/65 mb-1.5">
+                <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#132A43]/65 mb-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#CD7548]" />
                   Experiencia
-                </label>
+                </span>
                 <div className="px-3.5 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm font-medium text-[#132A43]">
                   {mode === 'restaurant' ? 'Desayuno / Comida / Cena' : 'Jornada Ejecutiva'}
                 </div>
@@ -394,11 +402,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickSearch }) => {
             )}
 
             <div className="lg:col-span-3">
-              <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#132A43]/65 mb-1.5">
+              <label
+                htmlFor="hero-guests"
+                className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#132A43]/65 mb-1.5"
+              >
                 <Users className="w-3.5 h-3.5 text-[#5CACA0]" />
                 {mode === 'executive' ? 'Asistentes' : 'Personas'}
               </label>
               <select
+                id="hero-guests"
                 value={guests}
                 onChange={(e) => setGuests(Number(e.target.value))}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm font-medium text-[#132A43] focus:outline-none focus:ring-2 focus:ring-[#5CACA0]"

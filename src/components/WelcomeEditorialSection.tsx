@@ -94,7 +94,8 @@ export const WelcomeEditorialSection: React.FC<WelcomeEditorialSectionProps> = (
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.07] text-[#F2F0E8]">
               Un espacio para{' '}
-              <span className="font-[var(--font-editorial)] italic font-medium text-[#5CACA0] block sm:inline">
+              <br className="sm:hidden" aria-hidden="true" />
+              <span className="font-[var(--font-editorial)] italic font-medium text-[#5CACA0]">
                 sentirse bienvenido
               </span>
             </h2>

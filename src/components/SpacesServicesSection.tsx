@@ -100,6 +100,7 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
                   key={service.id}
                   type="button"
                   onClick={() => setActiveId(service.id)}
+                  aria-pressed={isActive}
                   className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl lg:rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     isActive ? 'text-[#F2F0E8]' : 'text-[#132A43]/75 hover:text-[#132A43]'
                   }`}
@@ -124,11 +125,7 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
         </div>
 
         {/* DESKTOP: Interactive Expanding Panoramic Accordion */}
-        <div
-          className="hidden lg:flex gap-3.5 h-[560px] w-full"
-          role="tablist"
-          aria-label="Servicios y espacios del Hotel Jaragua"
-        >
+        <div className="hidden lg:flex gap-3.5 h-[560px] w-full">
           {BROCHURE_SERVICES.map((service) => {
             const Icon = SERVICE_ICONS[service.id];
             const isActive = service.id === activeId;
@@ -136,16 +133,7 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
             return (
               <div
                 key={service.id}
-                role="tab"
-                tabIndex={0}
-                aria-selected={isActive}
                 onClick={() => setActiveId(service.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActiveId(service.id);
-                  }
-                }}
                 style={{ flexGrow: isActive ? 3.5 : 1 }}
                 className={`group relative rounded-[2rem] overflow-hidden cursor-pointer border transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between min-w-[112px] ${
                   isActive

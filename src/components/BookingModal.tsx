@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { ROOMS, HOTEL_CONTACT } from '../data/hotelData';
 import { BrandMark } from './BrandMark';
+import { useDialogA11y } from '../hooks/useDialogA11y';
 
 export type BookingMode = 'stay' | 'restaurant' | 'executive';
 
@@ -41,6 +42,7 @@ const getFutureDate = (daysFromNow: number) => {
 };
 
 export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, onClose }) => {
+  const dialogRef = useDialogA11y(open, onClose);
   const [mode, setMode] = useState<BookingMode>(initialState.mode);
   const [roomId, setRoomId] = useState<string>(initialState.roomId ?? ROOMS[0].id);
   const [checkIn, setCheckIn] = useState<string>(initialState.checkIn ?? getFutureDate(2));
@@ -126,11 +128,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
           />
 
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#F2F0E8] text-[#132A43] shadow-2xl border border-[#F2F0E8]/70"
+            className="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#F2F0E8] text-[#132A43] shadow-2xl border border-[#F2F0E8]/70 focus:outline-none"
           >
             {/* Header Navy Band with official horizontal logo */}
             <div className="bg-[#132A43] text-[#F2F0E8] px-6 py-5 flex items-center justify-between gap-4">
@@ -267,6 +271,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                           key={tab.id}
                           type="button"
                           onClick={() => setMode(tab.id)}
+                          aria-pressed={active}
                           className={`py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                             active
                               ? 'bg-[#132A43] text-[#F2F0E8] shadow-sm'
@@ -284,10 +289,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                   {mode === 'stay' && (
                     <div className="space-y-4">
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#132A43]/65 mb-1.5">
+                        <label
+                          htmlFor="booking-room"
+                          className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#132A43]/65 mb-1.5"
+                        >
                           Categoría de habitación
                         </label>
                         <select
+                          id="booking-room"
                           value={roomId}
                           onChange={(e) => setRoomId(e.target.value)}
                           className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#5CACA0]"
@@ -301,10 +310,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                       </div>
                       <div className="grid sm:grid-cols-3 gap-3">
                         <div>
-                          <label className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                          <label
+                            htmlFor="booking-checkin"
+                            className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                          >
                             <Calendar className="w-3 h-3 text-[#5CACA0]" /> Llegada
                           </label>
                           <input
+                            id="booking-checkin"
                             type="date"
                             required
                             value={checkIn}
@@ -314,10 +327,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                           />
                         </div>
                         <div>
-                          <label className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                          <label
+                            htmlFor="booking-checkout"
+                            className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                          >
                             <Calendar className="w-3 h-3 text-[#CD7548]" /> Salida
                           </label>
                           <input
+                            id="booking-checkout"
                             type="date"
                             required
                             value={checkOut}
@@ -327,10 +344,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                           />
                         </div>
                         <div>
-                          <label className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                          <label
+                            htmlFor="booking-guests-stay"
+                            className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                          >
                             <Users className="w-3 h-3 text-[#5CACA0]" /> Huéspedes
                           </label>
                           <select
+                            id="booking-guests-stay"
                             value={guests}
                             onChange={(e) => setGuests(Number(e.target.value))}
                             className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm focus:outline-none focus:ring-2 focus:ring-[#5CACA0]"
@@ -358,10 +379,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                   {mode === 'restaurant' && (
                     <div className="grid sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                        <label
+                          htmlFor="booking-restaurant-date"
+                          className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                        >
                           Fecha
                         </label>
                         <input
+                          id="booking-restaurant-date"
                           type="date"
                           required
                           value={checkIn}
@@ -371,10 +396,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                        <label
+                          htmlFor="booking-dining-slot"
+                          className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                        >
                           Turno
                         </label>
                         <select
+                          id="booking-dining-slot"
                           value={diningSlot}
                           onChange={(e) => setDiningSlot(e.target.value)}
                           className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm focus:outline-none focus:ring-2 focus:ring-[#5CACA0]"
@@ -385,10 +414,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                        <label
+                          htmlFor="booking-guests-restaurant"
+                          className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                        >
                           Comensales
                         </label>
                         <select
+                          id="booking-guests-restaurant"
                           value={guests}
                           onChange={(e) => setGuests(Number(e.target.value))}
                           className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm focus:outline-none focus:ring-2 focus:ring-[#5CACA0]"
@@ -407,10 +440,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                     <div className="space-y-3">
                       <div className="grid sm:grid-cols-3 gap-3">
                         <div className="sm:col-span-2">
-                          <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                          <label
+                            htmlFor="booking-corporate-format"
+                            className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                          >
                             Formato del evento
                           </label>
                           <select
+                            id="booking-corporate-format"
                             value={corporateFormat}
                             onChange={(e) => setCorporateFormat(e.target.value)}
                             className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm focus:outline-none focus:ring-2 focus:ring-[#5CACA0]"
@@ -421,10 +458,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                           </select>
                         </div>
                         <div>
-                          <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                          <label
+                            htmlFor="booking-corporate-guests"
+                            className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                          >
                             Asistentes
                           </label>
                           <input
+                            id="booking-corporate-guests"
                             type="number"
                             min={4}
                             max={24}
@@ -436,10 +477,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                       </div>
                       <div className="grid sm:grid-cols-2 gap-3 items-center">
                         <div>
-                          <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                          <label
+                            htmlFor="booking-corporate-date"
+                            className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                          >
                             Fecha tentativa
                           </label>
                           <input
+                            id="booking-corporate-date"
                             type="date"
                             required
                             value={checkIn}
@@ -464,10 +509,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                   {/* Guest Contact Details */}
                   <div className="grid sm:grid-cols-2 gap-3 pt-2 border-t border-[#132A43]/10">
                     <div className="sm:col-span-2">
-                      <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                      <label
+                        htmlFor="booking-name"
+                        className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                      >
                         Nombre completo *
                       </label>
                       <input
+                        id="booking-name"
                         type="text"
                         required
                         value={fullName}
@@ -477,10 +526,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                      <label
+                        htmlFor="booking-phone"
+                        className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                      >
                         Teléfono / WhatsApp *
                       </label>
                       <input
+                        id="booking-phone"
                         type="tel"
                         required
                         value={phone}
@@ -490,10 +543,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                      <label
+                        htmlFor="booking-email"
+                        className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                      >
                         Correo electrónico *
                       </label>
                       <input
+                        id="booking-email"
                         type="email"
                         required
                         value={email}
@@ -503,10 +560,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <label className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1">
+                      <label
+                        htmlFor="booking-notes"
+                        className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#132A43]/65 mb-1"
+                      >
                         Comentarios o requerimientos especiales
                       </label>
                       <input
+                        id="booking-notes"
                         type="text"
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}

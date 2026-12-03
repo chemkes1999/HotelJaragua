@@ -24,8 +24,16 @@ export const LocationContact: React.FC = () => {
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const text = `Hola Hotel Jaragua, soy ${name} (${email}).\n\n${message}`;
+    const url = `https://wa.me/${HOTEL_CONTACT.whatsappDigits}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
     setSent(true);
   };
+
+  const contactMessageText = `Hola Hotel Jaragua, soy ${name} (${email}).\n\n${message}`;
+  const contactMailtoUrl = `mailto:${HOTEL_CONTACT.email}?subject=${encodeURIComponent(
+    'Consulta desde el sitio web — Hotel Jaragua',
+  )}&body=${encodeURIComponent(contactMessageText)}`;
 
   const whatsappDirectUrl = `https://wa.me/${HOTEL_CONTACT.whatsappDigits}?text=${encodeURIComponent(
     'Hola Hotel Jaragua, me gustaría recibir información sobre disponibilidad y tarifas.',
@@ -234,22 +242,29 @@ export const LocationContact: React.FC = () => {
                   <div className="w-12 h-12 rounded-full bg-[#5CACA0]/20 text-[#5CACA0] flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
-                  <h4 className="text-lg font-bold text-[#132A43]">¡Mensaje recibido!</h4>
+                  <h4 className="text-lg font-bold text-[#132A43]">Tu mensaje está listo</h4>
                   <p className="text-xs sm:text-sm text-[#132A43]/75">
-                    Gracias, <strong>{name}</strong>. Nuestro equipo de recepción te responderá muy
-                    pronto a <strong>{email}</strong>.
+                    Gracias, <strong>{name}</strong>. Abrimos WhatsApp con tu mensaje para{' '}
+                    <strong>{email}</strong>. Si no se abrió, usa una de estas opciones:
                   </p>
                   <div className="pt-2 flex flex-wrap justify-center gap-2">
                     <a
                       href={`https://wa.me/${HOTEL_CONTACT.whatsappDigits}?text=${encodeURIComponent(
-                        `Hola Hotel Jaragua, soy ${name} (${email}). ${message}`,
+                        contactMessageText,
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#132A43] text-[#F2F0E8] text-xs font-bold"
                     >
                       <MessageCircle className="w-3.5 h-3.5 text-[#5CACA0]" />
-                      Enviar también por WhatsApp
+                      Abrir WhatsApp
+                    </a>
+                    <a
+                      href={contactMailtoUrl}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#132A43]/20 text-xs font-semibold text-[#132A43]"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[#5CACA0]" />
+                      Enviar por correo
                     </a>
                     <button
                       type="button"
@@ -261,7 +276,7 @@ export const LocationContact: React.FC = () => {
                       }}
                       className="px-4 py-2 rounded-full border border-[#132A43]/20 text-xs font-semibold text-[#132A43] cursor-pointer"
                     >
-                      Enviar otro
+                      Editar mensaje
                     </button>
                   </div>
                 </motion.div>
@@ -273,7 +288,11 @@ export const LocationContact: React.FC = () => {
                       Convenios empresariales, grupos o dudas sobre tu estancia.
                     </p>
                   </div>
+                  <label htmlFor="contact-name" className="sr-only">
+                    Nombre completo
+                  </label>
                   <input
+                    id="contact-name"
                     type="text"
                     required
                     value={name}
@@ -281,7 +300,11 @@ export const LocationContact: React.FC = () => {
                     placeholder="Tu nombre completo"
                     className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm text-[#132A43] focus:outline-none focus:ring-2 focus:ring-[#5CACA0]"
                   />
+                  <label htmlFor="contact-email" className="sr-only">
+                    Correo electrónico
+                  </label>
                   <input
+                    id="contact-email"
                     type="email"
                     required
                     value={email}
@@ -289,7 +312,11 @@ export const LocationContact: React.FC = () => {
                     placeholder="Correo electrónico"
                     className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm text-[#132A43] focus:outline-none focus:ring-2 focus:ring-[#5CACA0]"
                   />
+                  <label htmlFor="contact-message" className="sr-only">
+                    Mensaje
+                  </label>
                   <textarea
+                    id="contact-message"
                     rows={3}
                     required
                     value={message}
