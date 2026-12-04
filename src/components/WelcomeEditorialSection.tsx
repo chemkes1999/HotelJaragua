@@ -135,7 +135,7 @@ export const WelcomeEditorialSection: React.FC<WelcomeEditorialSectionProps> = (
               </div>
               <div>
                 <p className="text-2xl sm:text-3xl font-bold text-[#CD7548] tabular-nums">51</p>
-                <p className="text-[11px] text-[#F2F0E8]/70 mt-0.5">Habitaciones & Suites</p>
+                <p className="text-[11px] text-[#F2F0E8]/70 mt-0.5">Junior Suites</p>
               </div>
               <div>
                 <p className="text-2xl sm:text-3xl font-bold text-[#F2F0E8] tabular-nums">2 min</p>
