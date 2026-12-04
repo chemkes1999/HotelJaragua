@@ -1,7 +1,12 @@
+export interface RoomGalleryItem {
+  src: string;
+  caption: string;
+}
+
 export interface Room {
   id: string;
   name: string;
-  category: 'Ejecutiva' | 'Familiar' | 'Suite';
+  subtitle: string;
   tagline: string;
   description: string;
   pricePerNight: number;
@@ -10,7 +15,7 @@ export interface Room {
   maxGuests: number;
   view: string;
   image: string;
-  gallery: string[];
+  gallery: RoomGalleryItem[];
   badge?: string;
   amenities: string[];
   highlights: string[];
@@ -247,113 +252,60 @@ export const GUEST_REVIEWS: GuestReview[] = [
   },
 ];
 
-export const ROOMS: Room[] = [
-  {
-    id: 'junior-suite-sencilla',
-    name: 'Junior Suite Sencilla',
-    category: 'Ejecutiva',
-    tagline: 'Amplitud ejecutiva con sala recibidor y mesa de trabajo',
-    description:
-      'Ideal para viajes de negocios en Boca del Río o escapadas de descanso. Cuenta con recámara luminosa, sala recibidor privada, mesa de trabajo, aire acondicionado integral y acceso a nuestras áreas verdes y alberca.',
-    pricePerNight: 1650,
-    sizeSqm: 34,
-    beds: '1 Cama Matrimonial / King',
-    maxGuests: 2,
-    view: 'Vista Jardines & Alberca',
-    image: '/images/real/suite-sencilla-real.jpg',
-    gallery: [
-      '/images/real/suite-sencilla-real.jpg',
-      '/images/real/suite-escritorio-real.jpg',
-      '/images/real/suite-sala-recibidor.jpg',
-    ],
-    badge: 'Ideal Negocios',
-    amenities: [
-      'Sala recibidor privada',
-      'Mesa de trabajo',
-      'Aire acondicionado integral',
-      'Internet Wi-Fi gratuito',
-      'T.V. por cable',
-      'Caja electrónica de seguridad',
-      'Llave / chapa electrónica',
-      'Tabla de planchado',
-    ],
-    highlights: [
-      'Ubicación estratégica a minutos del WTC Veracruz y plazas comerciales',
-      'Facturación inmediata y atención en recepción las 24 horas',
-      'También disponible en modalidad Junior Suite Movilidad Reducida',
-    ],
-  },
-  {
-    id: 'junior-suite-estandar',
-    name: 'Junior Suite Estándar',
-    category: 'Familiar',
-    tagline: 'Dos camas matrimoniales con calidez terracota y acentos azul marino',
-    description:
-      'Espaciosa Junior Suite diseñada para compartir en familia o con colegas. Integra dos camas matrimoniales, comedor/mesa de trabajo con sillas de madera, sala recibidor y todas las comodidades para una estancia relajante.',
-    pricePerNight: 1980,
-    sizeSqm: 40,
-    beds: '2 Camas Matrimoniales',
-    maxGuests: 4,
-    view: 'Acceso a Jardines & Alberca',
-    image: '/images/real/suite-doble-real.jpg',
-    gallery: [
-      '/images/real/suite-doble-real.jpg',
-      '/images/real/suite-sala-recibidor.jpg',
-      '/images/real/suite-escritorio-real.jpg',
-    ],
-    badge: 'Más Solicitada',
-    amenities: [
-      'Dos camas matrimoniales',
-      'Sala recibidor con sillón',
-      'Mesa de trabajo y tocador',
-      'Aire acondicionado integral',
-      'Cajas electrónicas de seguridad',
-      'Llave / chapa electrónica',
-      'Internet Wi-Fi gratuito',
-      'T.V. por cable y tabla de planchado',
-    ],
-    highlights: [
-      'Habitaciones reconocidas por su amplitud y limpieza impecable',
-      'Acceso directo a alberca con chapoteadero y palapa',
-      'Cancelación sin cargo hasta 48 horas antes de tu llegada',
-    ],
-  },
-  {
-    id: 'junior-suite-familiar',
-    name: 'Junior Suite Familiar',
-    category: 'Suite',
-    tagline: 'Nuestra suite más amplia con estancia independiente para disfrutar sin prisas',
-    description:
-      'Pensada para estancias prolongadas y vacaciones familiares en Boca del Río. Combina dos camas matrimoniales, sala recibidor independiente con ventanal hacia vegetación tropical, mesa de trabajo y servicio directo del Restaurante Jaragua.',
-    pricePerNight: 2350,
-    sizeSqm: 48,
-    beds: '2 Camas Matrimoniales + Sala Recibidor',
-    maxGuests: 4,
-    view: 'Vista Palmeras & Alberca',
-    image: '/images/real/suite-familiar-real.jpg',
-    gallery: [
-      '/images/real/suite-familiar-real.jpg',
-      '/images/real/suite-sala-recibidor.jpg',
-      '/images/real/alberca-mosaico.jpg',
-    ],
-    badge: 'Favorita Familias',
-    amenities: [
-      'Dos camas matrimoniales amplias',
-      'Sala recibidor independiente con sillón marino',
-      'Mesa de trabajo y espejo de cuerpo entero',
-      'Aire acondicionado integral',
-      'Cajas electrónicas de seguridad',
-      'Llave / chapa electrónica',
-      'Internet Wi-Fi gratuito',
-      'T.V. por cable y servicio a la habitación',
-    ],
-    highlights: [
-      'Ambiente tranquilo y familiar con más de 40 años de tradición',
-      'A 3 minutos de Plaza Las Américas, Andamar y las playas de Costa de Oro',
-      'Estacionamiento privado y recepción 24 horas',
-    ],
-  },
-];
+export const JUNIOR_SUITE: Room = {
+  id: 'junior-suite',
+  name: 'Junior Suite',
+  subtitle: 'Tarifa única · Todas nuestras habitaciones',
+  tagline: 'Todas nuestras habitaciones comparten la misma amplitud, equipamiento y tarifa única',
+  description:
+    'Nuestras Junior Suites cuentan con las comodidades que necesitas para relajarte y disfrutar tu estancia en Boca del Río, ya sea por descanso familiar o viaje ejecutivo. Cada habitación ofrece dos camas matrimoniales, sala recibidor privada, mesa de trabajo y acceso directo a jardines y alberca.',
+  pricePerNight: 1650,
+  sizeSqm: 40,
+  beds: '2 Camas Matrimoniales',
+  maxGuests: 4,
+  view: 'Vista Jardines & Alberca',
+  image: '/images/real/suite-doble-real.jpg',
+  gallery: [
+    {
+      src: '/images/real/suite-doble-real.jpg',
+      caption: 'Recámara principal · Dos camas matrimoniales y mesa con sillas de madera',
+    },
+    {
+      src: '/images/real/suite-sencilla-real.jpg',
+      caption: 'Detalle de descanso · Calidez terracota y mobiliario en madera',
+    },
+    {
+      src: '/images/real/suite-familiar-real.jpg',
+      caption: 'Iluminación natural · Ventanal hacia la vegetación de Costa de Oro',
+    },
+    {
+      src: '/images/real/suite-sala-recibidor.jpg',
+      caption: 'Sala recibidor privada · Sillón azul marino y luz natural',
+    },
+    {
+      src: '/images/real/suite-escritorio-real.jpg',
+      caption: 'Mesa de trabajo, espejo y T.V. por cable',
+    },
+  ],
+  badge: 'Tarifa Única',
+  amenities: [
+    'Dos camas matrimoniales',
+    'Sala recibidor privada',
+    'Mesa de trabajo',
+    'Aire acondicionado integral',
+    'Cajas electrónicas de seguridad',
+    'Llave / chapa electrónica',
+    'Internet Wi-Fi gratuito',
+    'T.V. por cable',
+    'Tabla de planchado',
+  ],
+  highlights: [
+    'Todas las habitaciones del hotel son Junior Suites con el mismo equipamiento y un costo único por noche',
+    'Acceso directo a nuestra alberca con chapoteadero, palapa bar y amplias áreas verdes',
+    'También disponible en modalidad adaptada para movilidad reducida (sujeto a solicitud)',
+    'A 3 minutos de Plaza Las Américas, Andamar y a 5 minutos del World Trade Center Veracruz',
+  ],
+};
 
 export const RESTAURANT_MENUS: MenuCategory[] = [
   {

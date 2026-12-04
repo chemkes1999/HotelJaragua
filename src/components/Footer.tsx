@@ -41,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             <ul className="space-y-2.5 text-sm text-[#F2F0E8]/80">
               {[
                 { href: '#espacios', label: 'Alberca & Áreas Verdes' },
-                { href: '#habitaciones', label: 'Habitaciones & Suites' },
+                { href: '#habitaciones', label: 'Habitaciones' },
                 { href: '#restaurante', label: 'Restaurante Jaragua' },
                 { href: '#ejecutivo', label: 'Sala de Reuniones' },
                 { href: '#esencia', label: 'Valores, Misión & Visión' },

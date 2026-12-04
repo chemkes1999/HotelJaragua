@@ -12,7 +12,7 @@ import {
   Users,
   Sparkles,
 } from 'lucide-react';
-import { ROOMS, HOTEL_CONTACT } from '../data/hotelData';
+import { JUNIOR_SUITE, HOTEL_CONTACT } from '../data/hotelData';
 import { BrandMark } from './BrandMark';
 import { useDialogA11y } from '../hooks/useDialogA11y';
 
@@ -20,7 +20,6 @@ export type BookingMode = 'stay' | 'restaurant' | 'executive';
 
 export interface BookingModalInitialState {
   mode: BookingMode;
-  roomId?: string;
   checkIn?: string;
   checkOut?: string;
   guests?: number;
@@ -44,7 +43,6 @@ const getFutureDate = (daysFromNow: number) => {
 export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, onClose }) => {
   const dialogRef = useDialogA11y(open, onClose);
   const [mode, setMode] = useState<BookingMode>(initialState.mode);
-  const [roomId, setRoomId] = useState<string>(initialState.roomId ?? ROOMS[0].id);
   const [checkIn, setCheckIn] = useState<string>(initialState.checkIn ?? getFutureDate(2));
   const [checkOut, setCheckOut] = useState<string>(initialState.checkOut ?? getFutureDate(4));
   const [guests, setGuests] = useState<number>(initialState.guests ?? 2);
@@ -65,7 +63,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
   useEffect(() => {
     if (open) {
       setMode(initialState.mode);
-      if (initialState.roomId) setRoomId(initialState.roomId);
       if (initialState.checkIn) setCheckIn(initialState.checkIn);
       if (initialState.checkOut) setCheckOut(initialState.checkOut);
       if (initialState.guests) setGuests(initialState.guests);
@@ -77,11 +74,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
     }
   }, [open, initialState]);
 
-  const selectedRoom = useMemo(
-    () => ROOMS.find((r) => r.id === roomId) ?? ROOMS[0],
-    [roomId],
-  );
-
   const nights = useMemo(() => {
     const start = new Date(checkIn);
     const end = new Date(checkOut);
@@ -89,14 +81,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
     return diff > 0 ? diff : 1;
   }, [checkIn, checkOut]);
 
-  const stayEstimatedTotal = selectedRoom.pricePerNight * nights;
+  const stayGuests = Math.min(Math.max(guests, 1), JUNIOR_SUITE.maxGuests);
+  const stayEstimatedTotal = JUNIOR_SUITE.pricePerNight * nights;
   const corporateEstimatedTotal =
     initialState.corporateTotal ??
     3200 + guests * 180 + (includeCoffeeBreak ? guests * 165 : 0);
 
   const buildSummaryMessage = (folio: string) => {
     if (mode === 'stay') {
-      return `Hola Hotel Jaragua, deseo confirmar mi solicitud de hospedaje (${folio}):\n• Huésped: ${fullName}\n• Habitación: ${selectedRoom.name}\n• Fechas: ${checkIn} al ${checkOut} (${nights} ${nights === 1 ? 'noche' : 'noches'})\n• Personas: ${guests}\n• Estimado: $${stayEstimatedTotal.toLocaleString('es-MX')} MXN\n• Contacto: ${phone} / ${email}${notes ? `\n• Notas: ${notes}` : ''}`;
+      return `Hola Hotel Jaragua, deseo confirmar mi solicitud de hospedaje (${folio}):\n• Huésped: ${fullName}\n• Habitación: ${JUNIOR_SUITE.name} (Tarifa única)\n• Fechas: ${checkIn} al ${checkOut} (${nights} ${nights === 1 ? 'noche' : 'noches'})\n• Personas: ${stayGuests}\n• Estimado: $${stayEstimatedTotal.toLocaleString('es-MX')} MXN\n• Contacto: ${phone} / ${email}${notes ? `\n• Notas: ${notes}` : ''}`;
     }
     if (mode === 'restaurant') {
       return `Hola Restaurante Jaragua, deseo reservar mesa (${folio}):\n• Nombre: ${fullName}\n• Fecha: ${checkIn}\n• Turno: ${diningSlot}\n• Comensales: ${guests}\n• Contacto: ${phone} / ${email}${notes ? `\n• Notas: ${notes}` : ''}`;
@@ -188,12 +181,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                     {mode === 'stay' && (
                       <>
                         <p>
-                          <strong>Habitación:</strong> {selectedRoom.name}
+                          <strong>Habitación:</strong> {JUNIOR_SUITE.name} (Tarifa única)
                         </p>
                         <p>
                           <strong>Estancia:</strong> {checkIn} al {checkOut} ({nights}{' '}
-                          {nights === 1 ? 'noche' : 'noches'}) · {guests}{' '}
-                          {guests === 1 ? 'huésped' : 'huéspedes'}
+                          {nights === 1 ? 'noche' : 'noches'}) · {stayGuests}{' '}
+                          {stayGuests === 1 ? 'huésped' : 'huéspedes'}
                         </p>
                         <p>
                           <strong>Tarifa estimada:</strong>{' '}
@@ -291,25 +284,26 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                   {/* Mode-specific fields */}
                   {mode === 'stay' && (
                     <div className="space-y-4">
-                      <div>
-                        <label
-                          htmlFor="booking-room"
-                          className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#132A43]/65 mb-1.5"
-                        >
-                          Categoría de habitación
-                        </label>
-                        <select
-                          id="booking-room"
-                          value={roomId}
-                          onChange={(e) => setRoomId(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#5CACA0]"
-                        >
-                          {ROOMS.map((room) => (
-                            <option key={room.id} value={room.id}>
-                              {room.name} — ${room.pricePerNight.toLocaleString('es-MX')} MXN / noche
-                            </option>
-                          ))}
-                        </select>
+                      <div className="rounded-2xl bg-[#F9F8F4] border border-[#132A43]/12 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-[#132A43] text-[#5CACA0] flex items-center justify-center shrink-0">
+                            <BedDouble className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-bold text-[#132A43]">{JUNIOR_SUITE.name}</p>
+                            <p className="text-xs text-[#132A43]/65">
+                              {JUNIOR_SUITE.beds} · Hasta {JUNIOR_SUITE.maxGuests} personas
+                            </p>
+                          </div>
+                        </div>
+                        <div className="text-left sm:text-right">
+                          <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#5CACA0]">
+                            Tarifa única
+                          </span>
+                          <span className="text-sm font-bold tabular-nums text-[#132A43]">
+                            ${JUNIOR_SUITE.pricePerNight.toLocaleString('es-MX')} MXN / noche
+                          </span>
+                        </div>
                       </div>
                       <div className="grid sm:grid-cols-3 gap-3">
                         <div>
@@ -355,7 +349,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, initialState, 
                           </label>
                           <select
                             id="booking-guests-stay"
-                            value={guests}
+                            value={stayGuests}
                             onChange={(e) => setGuests(Number(e.target.value))}
                             className="w-full px-3 py-2.5 rounded-xl bg-white border border-[#132A43]/15 text-sm focus:outline-none focus:ring-2 focus:ring-[#5CACA0]"
                           >

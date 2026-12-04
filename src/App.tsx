@@ -46,7 +46,6 @@ export default function App() {
   const handleBookRoom = (room: Room) => {
     setBookingInitial({
       mode: 'stay',
-      roomId: room.id,
       guests: Math.min(2, room.maxGuests),
     });
     setBookingOpen(true);
