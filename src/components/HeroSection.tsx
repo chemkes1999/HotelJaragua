@@ -69,6 +69,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickSearch }) => {
     return diff > 0 ? diff : 1;
   }, [checkIn, checkOut]);
 
+  const handleModeChange = (nextMode: 'stay' | 'restaurant' | 'executive') => {
+    setMode(nextMode);
+    if (nextMode === 'stay' && guests > 4) setGuests(4);
+    if (nextMode === 'executive' && guests < 6) setGuests(12);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onQuickSearch({ mode, checkIn, checkOut, guests });
@@ -316,7 +322,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickSearch }) => {
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setMode(tab.id)}
+                  onClick={() => handleModeChange(tab.id)}
                   className={`relative flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                     active ? 'text-[#F2F0E8]' : 'text-[#132A43]/70 hover:text-[#132A43]'
                   }`}
@@ -421,11 +427,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickSearch }) => {
                         {n} asistentes
                       </option>
                     ))
-                  : [1, 2, 3, 4, 5, 6].map((n) => (
-                      <option key={n} value={n}>
-                        {n} {n === 1 ? 'huésped' : 'huéspedes'}
-                      </option>
-                    ))}
+                  : mode === 'stay'
+                    ? [1, 2, 3, 4].map((n) => (
+                        <option key={n} value={n}>
+                          {n} {n === 1 ? 'huésped' : 'huéspedes'}
+                        </option>
+                      ))
+                    : [1, 2, 3, 4, 6, 8, 10].map((n) => (
+                        <option key={n} value={n}>
+                          {n} {n === 1 ? 'comensal' : 'comensales'}
+                        </option>
+                      ))}
               </select>
             </div>
 

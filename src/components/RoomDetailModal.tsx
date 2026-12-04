@@ -31,8 +31,14 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
     setActiveImgIdx(0);
   }, [room]);
 
-  const gallery = room?.gallery?.length ? room.gallery : room ? [room.image] : [];
-  const activeSrc = gallery[activeImgIdx] ?? room?.image ?? '';
+  const gallery = room?.gallery?.length
+    ? room.gallery
+    : room
+      ? [{ src: room.image, caption: room.name }]
+      : [];
+  const activeItem = gallery[activeImgIdx] ?? gallery[0];
+  const activeSrc = activeItem?.src ?? room?.image ?? '';
+  const activeCaption = activeItem?.caption ?? room?.name ?? '';
 
   return (
     <AnimatePresence>
@@ -68,7 +74,7 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
                 <motion.img
                   key={activeSrc}
                   src={activeSrc}
-                  alt={room.name}
+                  alt={activeCaption}
                   initial={{ opacity: 0.2, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0.2 }}
@@ -79,20 +85,21 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
               <div className="absolute inset-0 bg-gradient-to-t from-[#132A43]/85 via-[#132A43]/20 to-transparent" />
 
               {gallery.length > 1 && (
-                <div className="absolute top-4 left-4 flex items-center gap-2 z-10">
-                  {gallery.map((src, idx) => (
+                <div className="absolute top-4 left-4 right-16 flex flex-wrap items-center gap-1.5 sm:gap-2 z-10">
+                  {gallery.map((item, idx) => (
                     <button
-                      key={src}
+                      key={item.src}
                       type="button"
                       onClick={() => setActiveImgIdx(idx)}
-                      aria-label={`Ver foto ${idx + 1} de ${room.name}`}
-                      className={`w-12 h-9 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                      aria-label={`Ver foto ${idx + 1}: ${item.caption}`}
+                      aria-pressed={idx === activeImgIdx}
+                      className={`w-10 h-8 sm:w-12 sm:h-9 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
                         idx === activeImgIdx
                           ? 'border-[#5CACA0] scale-105 shadow-md'
                           : 'border-[#F2F0E8]/40 opacity-75 hover:opacity-100'
                       }`}
                     >
-                      <img src={src} alt="" className="w-full h-full object-cover" />
+                      <img src={item.src} alt="" className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>
@@ -110,15 +117,16 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
               <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-[#F2F0E8]">
                 <div>
                   <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#5CACA0] mb-1">
-                    Categoría {room.category}
+                    {room.subtitle}
                   </span>
                   <h3 id="room-modal-title" className="text-2xl sm:text-3xl font-bold">
                     {room.name}
                   </h3>
+                  <p className="text-xs text-[#F2F0E8]/80 mt-0.5">{activeCaption}</p>
                 </div>
                 <div className="text-right">
                   <span className="text-[11px] uppercase tracking-wider text-[#F2F0E8]/75 block">
-                    Desde
+                    Tarifa única
                   </span>
                   <span className="text-2xl font-bold tabular-nums">
                     ${room.pricePerNight.toLocaleString('es-MX')} MXN
@@ -164,7 +172,7 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
               <div className="rounded-2xl bg-[#132A43] text-[#F2F0E8] p-5 space-y-2.5">
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#5CACA0]">
                   <Sparkles className="w-3.5 h-3.5" />
-                  Detalles que distinguen esta categoría
+                  Lo que distingue a nuestras Junior Suites
                 </p>
                 <ul className="space-y-1.5">
                   {room.highlights.map((h) => (
