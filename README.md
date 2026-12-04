@@ -8,6 +8,10 @@ Landing page oficial de **Hotel Jaragua & Restaurante** (Fracc. Costa de Oro, Bo
 - **Framer Motion** (parallax, transiciones compartidas, acordeón interactivo y modales animados)
 - **Lucide React**
 
+## Documentación de respaldo
+- [Manual de Identidad Gráfica 2026](docs/HotelJaragua_IdentidadGrafica_Manual.pdf)
+- [Catálogo de Mobiliario y Decoración 2026](docs/HotelJaragua_CatalogoMobiliario.pdf)
+
 ## Desarrollo local
 ```bash
 npm install
