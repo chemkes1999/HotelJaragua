@@ -82,7 +82,7 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
                   className="w-full h-full object-cover"
                 />
               </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#132A43]/85 via-[#132A43]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B2D]/92 via-[#132A43]/40 to-transparent" />
 
               {gallery.length > 1 && (
                 <div className="absolute top-4 left-4 right-16 flex flex-wrap items-center gap-1.5 sm:gap-2 z-10">
@@ -116,13 +116,14 @@ export const RoomDetailModal: React.FC<RoomDetailModalProps> = ({
 
               <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-[#F2F0E8]">
                 <div>
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-[#5CACA0] mb-1">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1B2D]/85 backdrop-blur-md border border-[#5CACA0]/45 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2F0E8] shadow-sm mb-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#5CACA0]" aria-hidden="true" />
                     {room.subtitle}
                   </span>
-                  <h3 id="room-modal-title" className="text-2xl sm:text-3xl font-bold">
+                  <h3 id="room-modal-title" className="text-2xl sm:text-3xl font-bold drop-shadow-[0_2px_10px_rgba(11,27,45,0.65)]">
                     {room.name}
                   </h3>
-                  <p className="text-xs text-[#F2F0E8]/80 mt-0.5">{activeCaption}</p>
+                  <p className="text-xs text-[#F2F0E8]/90 mt-0.5">{activeCaption}</p>
                 </div>
                 <div className="text-right">
                   <span className="text-[11px] uppercase tracking-wider text-[#F2F0E8]/75 block">
