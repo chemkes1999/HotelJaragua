@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection, QuickSearchPayload } from './components/HeroSection';
 import { WelcomeEditorialSection } from './components/WelcomeEditorialSection';
@@ -114,6 +115,8 @@ export default function App() {
           initialState={bookingInitial}
           onClose={() => setBookingOpen(false)}
         />
+
+        <SpeedInsights />
       </div>
     </MotionConfig>
   );
