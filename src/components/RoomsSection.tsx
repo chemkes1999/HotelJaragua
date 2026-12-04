@@ -222,7 +222,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({
             <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div className="space-y-5">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#5CACA0]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#459186]">
                     {room.subtitle}
                   </p>
                   <h3 className="text-2xl sm:text-3xl font-bold text-[#132A43] mt-1">
