@@ -39,15 +39,6 @@ export interface MenuCategory {
   }[];
 }
 
-export interface CatalogPiece {
-  id: string;
-  title: string;
-  area: 'Recepción' | 'Sala de Juntas' | 'Restaurante' | 'Materiales';
-  description: string;
-  image: string;
-  materials: string[];
-}
-
 export interface HeroScene {
   id: 'alberca' | 'bienvenida' | 'costa';
   number: string;
@@ -446,90 +437,6 @@ export const RESTAURANT_MENUS: MenuCategory[] = [
         ],
       },
     ],
-  },
-];
-
-export const CATALOG_PIECES: CatalogPiece[] = [
-  {
-    id: 'mostrador',
-    title: 'Mostrador de Recepción',
-    area: 'Recepción',
-    description:
-      'Punto de bienvenida y atención a los huéspedes. Combina estructura en azul marino con frente de lambrín en tono madera y el logotipo en relieve.',
-    image: '/catalog/mostrador-recepcion.jpeg',
-    materials: ['Azul Marino #132A43', 'Lambrín Madera #CD7548'],
-  },
-  {
-    id: 'silla-espera',
-    title: 'Silla de Espera',
-    area: 'Recepción',
-    description:
-      'Asiento para las áreas comunes, con estructura en tono madera cálida y tapizado azul marino que mantiene la unidad visual del espacio.',
-    image: '/catalog/silla-espera.jpeg',
-    materials: ['Madera Natural', 'Tapizado Marino'],
-  },
-  {
-    id: 'logo-aplicado',
-    title: 'Logotipo Aplicado sobre Lambrín',
-    area: 'Recepción',
-    description:
-      'Integración tridimensional del logotipo Jaragua sobre muro de lambrín vertical, reforzando la identidad desde el primer instante.',
-    image: '/catalog/logotipo-lambrin.jpeg',
-    materials: ['Relieve Arquitectónico', 'Lambrín Vertical'],
-  },
-  {
-    id: 'mesa-juntas',
-    title: 'Mesa de Juntas Ejecutiva',
-    area: 'Sala de Juntas',
-    description:
-      'Formato rectangular abierto con cubierta en tono madera, conectividad integrada y estructura oscura que favorece la colaboración ejecutiva.',
-    image: '/catalog/mesa-juntas.jpeg',
-    materials: ['Cubierta Madera', 'Acero Oscuro', 'Puertos Integrados'],
-  },
-  {
-    id: 'silla-ejecutiva',
-    title: 'Silla Ejecutiva Ergonómica',
-    area: 'Sala de Juntas',
-    description:
-      'Respaldo alto con soporte lumbar, descansabrazos y tapizado azul marino institucional para jornadas prolongadas de trabajo.',
-    image: '/catalog/silla-ejecutiva.jpeg',
-    materials: ['Ergonomía Pro', 'Tapizado Marino'],
-  },
-  {
-    id: 'silla-restaurante',
-    title: 'Silla de Madera & Tejido',
-    area: 'Restaurante',
-    description:
-      'Estructura en tono madera con respaldo tejido artesanal y asiento azul marino; una combinación de texturas que aporta calidez costera.',
-    image: '/catalog/silla-restaurante.jpeg',
-    materials: ['Respaldo Tejido', 'Madera Cálida', 'Cojín Marino'],
-  },
-  {
-    id: 'montaje-mesa',
-    title: 'Montaje de Mesa',
-    area: 'Restaurante',
-    description:
-      'Mantelería clara en tono arena combinada con camino de mesa azul marino, vajilla blanca minimalista y acento cerámico terracota.',
-    image: '/catalog/montaje-mesa.jpeg',
-    materials: ['Lino Crema #F2F0E8', 'Camino Azul Marino'],
-  },
-  {
-    id: 'portamenu',
-    title: 'Portamenú de Madera',
-    area: 'Restaurante',
-    description:
-      'Soporte de mesa con base en tono madera que exhibe el Menú Ejecutivo de forma limpia y ordenada con la identidad gráfica oficial.',
-    image: '/catalog/portamenu.jpeg',
-    materials: ['Base de Madera', 'Papelería Oficial'],
-  },
-  {
-    id: 'lambrin',
-    title: 'Lambrín Acústico de Madera',
-    area: 'Materiales',
-    description:
-      'Revestimiento de listones verticales que aporta textura, calidez y confort acústico a muros, cabeceras y recepción.',
-    image: '/catalog/lambrin-madera.jpeg',
-    materials: ['Listones Verticales', 'Tono #CD7548'],
   },
 ];
 
