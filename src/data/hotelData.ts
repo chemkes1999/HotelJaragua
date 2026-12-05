@@ -259,7 +259,7 @@ export const JUNIOR_SUITE: Room = {
   tagline: 'Todas nuestras habitaciones comparten la misma amplitud, equipamiento y tarifa única',
   description:
     'Nuestras Junior Suites cuentan con las comodidades que necesitas para relajarte y disfrutar tu estancia en Boca del Río, ya sea por descanso familiar o viaje ejecutivo. Cada habitación ofrece dos camas matrimoniales, sala recibidor privada, mesa de trabajo y acceso directo a jardines y alberca.',
-  pricePerNight: 1650,
+  pricePerNight: 1000,
   sizeSqm: 40,
   beds: '2 Camas Matrimoniales',
   maxGuests: 4,
