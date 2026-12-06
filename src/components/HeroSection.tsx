@@ -168,11 +168,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onQuickSearch }) => {
               className="flex flex-wrap items-center gap-3.5 pt-1"
             >
               <a
-                href="#espacios"
+                href="#amenidades"
                 className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#5CACA0] hover:bg-[#459186] text-[#132A43] font-bold text-sm tracking-wide transition-all shadow-xl shadow-[#0B1B2D]/40"
               >
                 <Compass className="w-4 h-4" />
-                Explorar espacios
+                Explorar amenidades
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a

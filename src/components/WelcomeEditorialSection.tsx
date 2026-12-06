@@ -18,9 +18,9 @@ const MARQUEE_ITEMS = [
 ];
 
 const QUICK_PILLARS = [
-  { icon: Waves, label: 'Alberca', target: '#espacios' },
+  { icon: Waves, label: 'Alberca', target: '#amenidades' },
   { icon: UtensilsCrossed, label: 'Restaurante', target: '#restaurante' },
-  { icon: Trees, label: 'Áreas verdes', target: '#espacios' },
+  { icon: Trees, label: 'Áreas verdes', target: '#amenidades' },
   { icon: Briefcase, label: 'Sala de reuniones', target: '#ejecutivo' },
 ];
 

@@ -10,7 +10,7 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: '#espacios', label: 'Espacios' },
+  { href: '#amenidades', label: 'Amenidades' },
   { href: '#habitaciones', label: 'Habitaciones' },
   { href: '#restaurante', label: 'Restaurante' },
   { href: '#ejecutivo', label: 'Reuniones' },

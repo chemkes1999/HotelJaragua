@@ -48,7 +48,7 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
 
   return (
     <section
-      id="espacios"
+      id="amenidades"
       className="relative py-24 sm:py-28 bg-[#F2F0E8] text-[#132A43] overflow-hidden"
     >
       {/* Positive Organic Wave Accent mirroring the Brochure Interior */}
@@ -79,7 +79,7 @@ export const SpacesServicesSection: React.FC<SpacesServicesSectionProps> = ({
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#132A43] leading-[1.08]">
-              Espacios para{' '}
+              Amenidades para{' '}
               <span className="font-[var(--font-editorial)] italic font-medium text-[#CD7548]">
                 disfrutar
               </span>
